@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escape Room B.1.33 - Everyday Text Messages</title>
+<style>
+:root{
+  --bg:#07070f;
+  --panel:#15152b;
+  --panel2:#1e1e3a;
+  --line:#33335e;
+  --ink:#f4f4ff;
+  --dim:#b9b9d8;
+  --pink:#ff4d9d;
+  --cyan:#2ad4ee;
+  --lime:#a8e63a;
+  --amber:#ffc233;
+  --purple:#b18bff;
+  --red:#ff6b6b;
+  --green:#3ee08f;
+  --blue:#5aa9ff;
+  --fs:20px;
+  --pad:16px;
+}
+html.big{ --fs:25px; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1100px 620px at 12% -8%, rgba(177,139,255,.20), transparent 60%),
+    radial-gradient(900px 560px at 88% 4%, rgba(42,212,238,.16), transparent 60%),
+    radial-gradient(800px 500px at 50% 108%, rgba(255,77,157,.16), transparent 60%),
+    var(--bg);
+  color:var(--ink);
+  font-family:"Segoe UI",Calibri,Verdana,system-ui,-apple-system,sans-serif;
+  font-size:var(--fs);
+  line-height:1.55;
+  min-height:100vh;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:1000px;margin:0 auto;padding:14px 14px 80px}
+h1,h2,h3{line-height:1.2;margin:0 0 10px}
+h1{font-size:1.75em}
+h2{font-size:1.35em}
+h3{font-size:1.12em}
+p{margin:0 0 12px}
+button{font-family:inherit;font-size:1em;cursor:pointer}
+input,textarea,select{font-family:inherit;font-size:1em}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:rgba(10,10,22,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:3px solid var(--line);
+  padding:8px 12px;
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.02em}
+.brand .room-no{
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  color:#fff;padding:3px 10px;border-radius:10px;letter-spacing:.5px;
+}
+.topbtns{display:flex;flex-wrap:wrap;gap:8px}
+.tbtn{
+  min-height:44px;padding:8px 14px;border-radius:999px;
+  background:var(--panel2);color:var(--ink);border:2px solid var(--line);
+  font-weight:700;
+}
+.tbtn:hover{border-color:var(--cyan)}
+.tbtn[aria-pressed="true"]{background:var(--cyan);color:#04121a;border-color:var(--cyan)}
+.clock{font-variant-numeric:tabular-nums;font-weight:800;color:var(--amber)}
+
+/* ---------- progress ---------- */
+.progwrap{margin:14px 0 6px}
+.progtop{display:flex;justify-content:space-between;gap:10px;font-weight:700;flex-wrap:wrap}
+.progbar{height:20px;border-radius:999px;background:#22224a;border:2px solid var(--line);overflow:hidden;margin-top:6px}
+.progfill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--pink),var(--amber),var(--lime));transition:width .5s ease}
+
+/* ---------- cards / panels ---------- */
+.card{
+  background:linear-gradient(160deg,var(--panel),#101024);
+  border:3px solid var(--line);border-radius:20px;padding:var(--pad);margin:14px 0;
+  box-shadow:0 12px 32px rgba(0,0,0,.5);
+}
+.card.accent{border-color:var(--acc)}
+.hero{text-align:center}
+.hero .big{font-size:2.6em;line-height:1.1;margin:0 0 6px;font-weight:900}
+.gradtext{
+  background:linear-gradient(100deg,var(--pink),var(--amber),var(--lime),var(--cyan));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.emojirow{font-size:2em;letter-spacing:6px;margin:6px 0}
+.sub{color:var(--dim)}
+.pill{
+  display:inline-block;padding:5px 14px;border-radius:999px;font-weight:800;
+  font-size:.82em;letter-spacing:.6px;text-transform:uppercase;
+}
+.pill.pink{background:rgba(255,77,157,.2);color:var(--pink);border:2px solid var(--pink)}
+.pill.cyan{background:rgba(42,212,238,.16);color:var(--cyan);border:2px solid var(--cyan)}
+.pill.lime{background:rgba(168,230,58,.16);color:var(--lime);border:2px solid var(--lime)}
+.pill.amber{background:rgba(255,194,51,.16);color:var(--amber);border:2px solid var(--amber)}
+
+.note{
+  border-left:8px solid var(--amber);background:rgba(255,194,51,.10);
+  border-radius:0 16px 16px 0;padding:12px 14px;margin:12px 0;
+}
+.note.cyan{border-left-color:var(--cyan);background:rgba(42,212,238,.10)}
+.note.green{border-left-color:var(--green);background:rgba(62,224,143,.10)}
+.note.red{border-left-color:var(--red);background:rgba(255,107,107,.12)}
+.note b{color:var(--amber)}
+.note.cyan b{color:var(--cyan)}
+.note.green b{color:var(--green)}
+.note.red b{color:var(--red)}
+
+/* ---------- buttons ---------- */
+.btn{
+  min-height:52px;padding:12px 22px;border-radius:999px;border:none;
+  font-weight:800;font-size:1.02em;
+  background:linear-gradient(135deg,var(--lime),var(--green));color:#06180f;
+  box-shadow:0 6px 0 rgba(0,0,0,.35);
+}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.btn.pink{background:linear-gradient(135deg,var(--pink),#ff7ac0);color:#2a0016}
+.btn.cyan{background:linear-gradient(135deg,var(--cyan),#7ee9ff);color:#00212b}
+.btn.amber{background:linear-gradient(135deg,var(--amber),#ffe08a);color:#2b1c00}
+.btn.ghost{background:transparent;color:var(--ink);border:3px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--cyan)}
+.btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+
+/* ---------- door map ---------- */
+.doors{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.door{
+  position:relative;border-radius:18px;padding:12px 8px;text-align:center;
+  border:3px solid var(--line);background:linear-gradient(180deg,#1b1b34,#11112a);
+  min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  color:var(--dim);font-weight:700;
+}
+.door .dnum{font-size:.78em;letter-spacing:1px;opacity:.85}
+.door .demo{font-size:1.9em;line-height:1}
+.door .dname{font-size:.8em;line-height:1.25}
+.door.locked{filter:grayscale(.5);opacity:.62}
+.door.open{border-color:var(--amber);background:linear-gradient(180deg,#2a2350,#191338);color:var(--ink);cursor:pointer;animation:glow 2.4s ease-in-out infinite}
+.door.open:hover{transform:translateY(-3px)}
+.door.done{border-color:var(--green);background:linear-gradient(180deg,#123526,#0d2419);color:var(--ink);cursor:pointer}
+.door.done .letter{
+  position:absolute;top:-10px;right:-8px;background:var(--green);color:#05170e;
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  font-size:1.05em;font-weight:900;border:3px solid #05170e;
+}
+.door .tick{position:absolute;top:6px;left:8px;font-size:1.1em}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,194,51,.0)}50%{box-shadow:0 0 22px 2px rgba(255,194,51,.45)}}
+
+/* ---------- items ---------- */
+.item{
+  border:3px solid var(--line);border-radius:18px;padding:12px 14px;margin:12px 0;
+  background:rgba(255,255,255,.03);
+}
+.item.right{border-color:var(--green);background:rgba(62,224,143,.10)}
+.item.wrong{border-color:var(--red);background:rgba(255,107,107,.10);animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.qhead{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+.qnum{
+  flex:0 0 auto;min-width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:var(--purple);color:#150a2b;font-weight:900;
+}
+.qtext{font-weight:700;flex:1}
+.opts{display:grid;gap:8px;margin-top:6px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{
+  min-height:52px;padding:10px 16px;border-radius:14px;text-align:left;
+  border:3px solid var(--line);background:var(--panel2);color:var(--ink);font-weight:700;
+  display:flex;gap:10px;align-items:center;
+}
+.opt .lab{
+  flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:var(--cyan);color:#02202a;font-weight:900;font-size:.85em;
+}
+.opt:hover{border-color:var(--cyan)}
+.opt.sel{border-color:var(--amber);background:rgba(255,194,51,.16)}
+.opt.ok{border-color:var(--green);background:rgba(62,224,143,.18)}
+.opt.no{border-color:var(--red);background:rgba(255,107,107,.16)}
+.opt.locked{pointer-events:none;opacity:.85}
+.tin{
+  width:100%;min-height:52px;padding:10px 14px;border-radius:14px;
+  border:3px solid var(--line);background:#0c0c1c;color:var(--ink);font-weight:700;
+}
+.tin:focus{outline:none;border-color:var(--cyan)}
+.tin.ok{border-color:var(--green)}
+.tin.no{border-color:var(--red)}
+.fb{margin-top:8px;font-weight:700;border-radius:12px;padding:8px 12px}
+.fb.ok{background:rgba(62,224,143,.14);color:var(--green)}
+.fb.no{background:rgba(255,107,107,.14);color:var(--red)}
+.fb.info{background:rgba(42,212,238,.12);color:var(--cyan)}
+.inline{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* ---------- word bank ---------- */
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{
+  padding:8px 14px;border-radius:999px;font-weight:800;
+  background:rgba(177,139,255,.16);border:2px solid var(--purple);color:#ded0ff;
+  min-height:44px;display:inline-flex;align-items:center;
+}
+.chip.used{opacity:.35;text-decoration:line-through}
+.chip.tap{cursor:pointer}
+.chip.tap:hover{background:var(--purple);color:#150a2b}
+
+/* ---------- SMS mockup ---------- */
+.phone{
+  max-width:460px;margin:14px auto;border-radius:26px;overflow:hidden;
+  border:5px solid #3a3a68;background:#0a0a18;box-shadow:0 14px 34px rgba(0,0,0,.6);
+}
+.phone .bar{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;
+  background:linear-gradient(120deg,#26264f,#1a1a38);border-bottom:2px solid var(--line);
+}
+.phone .av{
+  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  font-weight:900;color:#0a0a18;flex:0 0 auto;font-size:.85em;
+}
+.phone .who{font-weight:800;line-height:1.2}
+.phone .who small{display:block;font-weight:600;color:var(--dim);font-size:.7em}
+.phone .body{padding:12px;display:flex;flex-direction:column;gap:8px}
+.bub{
+  background:#232347;border:2px solid var(--line);border-radius:16px 16px 16px 5px;
+  padding:9px 13px;max-width:94%;
+}
+.bub.me{align-self:flex-end;background:rgba(62,224,143,.18);border-color:var(--green);border-radius:16px 16px 5px 16px}
+.bub.tapable{cursor:pointer}
+.bub.tapable:hover{border-color:var(--cyan);background:#2b2b57}
+.bub.picked{border-color:var(--amber);background:rgba(255,194,51,.18)}
+.bub.ok{border-color:var(--green);background:rgba(62,224,143,.18)}
+.bub.no{border-color:var(--red);background:rgba(255,107,107,.16)}
+.meta{color:var(--dim);font-size:.78em;text-align:center;padding:4px 0 10px}
+.typing{display:flex;gap:5px;padding:12px 16px;background:#232347;border-radius:16px;align-self:flex-start;border:2px solid var(--line)}
+.typing i{width:9px;height:9px;border-radius:50%;background:var(--dim);animation:bounce 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.18s}
+.typing i:nth-child(3){animation-delay:.36s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-7px);opacity:1}}
+
+/* ---------- pairs ---------- */
+.pairgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pcol h4{margin:0 0 8px;text-align:center;color:var(--dim);font-size:.9em;letter-spacing:1px}
+.ptile{
+  width:100%;min-height:56px;padding:10px 12px;margin-bottom:8px;border-radius:14px;text-align:left;
+  border:3px solid var(--line);background:var(--panel2);color:var(--ink);font-weight:700;
+}
+.ptile:hover{border-color:var(--cyan)}
+.ptile.sel{border-color:var(--amber);background:rgba(255,194,51,.18);transform:scale(1.02)}
+.ptile.matched{border-color:var(--green);background:rgba(62,224,143,.14);pointer-events:none}
+.ptile.matched::after{content:" ✅"}
+.ptile.miss{animation:shake .4s}
+.ptile .w{font-size:1.1em;color:var(--lime)}
+
+/* ---------- word fix ---------- */
+.sent{font-size:1.12em;line-height:2.1;margin:8px 0}
+.wd{
+  display:inline-block;padding:3px 8px;margin:2px 1px;border-radius:10px;cursor:pointer;
+  border:2px dashed transparent;
+}
+.wd:hover{border-color:var(--cyan);background:rgba(42,212,238,.12)}
+.wd.picked{border:2px solid var(--amber);background:rgba(255,194,51,.2)}
+.wd.fixed{border:2px solid var(--green);background:rgba(62,224,143,.2);color:var(--green);font-weight:800;cursor:default}
+.wd.bad{border:2px solid var(--red);background:rgba(255,107,107,.2)}
+
+/* ---------- order ---------- */
+.olines{display:grid;gap:8px}
+.oline{
+  min-height:52px;padding:10px 14px;border-radius:14px;text-align:left;
+  border:3px solid var(--line);background:var(--panel2);color:var(--ink);font-weight:700;
+  display:flex;gap:10px;align-items:center;
+}
+.oline:hover{border-color:var(--cyan)}
+.oline.used{opacity:.4;pointer-events:none;border-style:dashed}
+.obadge{
+  flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  background:var(--amber);color:#2b1c00;font-weight:900;
+}
+.oslot{
+  display:flex;gap:10px;align-items:center;min-height:50px;padding:8px 12px;margin-bottom:6px;
+  border:3px dashed var(--line);border-radius:14px;color:var(--dim);
+}
+.oslot.filled{border-style:solid;border-color:var(--blue);background:rgba(90,169,255,.10);color:var(--ink)}
+.oslot.ok{border-color:var(--green);background:rgba(62,224,143,.12)}
+.oslot.no{border-color:var(--red);background:rgba(255,107,107,.12)}
+
+/* ---------- sort ---------- */
+.sortcard{
+  border:3px solid var(--amber);border-radius:18px;padding:14px;margin:10px 0;
+  background:rgba(255,194,51,.08);font-size:1.1em;font-weight:700;text-align:center;
+}
+.sortbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.sortbtn{min-height:64px;border-radius:16px;border:3px solid var(--line);font-weight:800;font-size:1.02em;background:var(--panel2);color:var(--ink)}
+.sortbtn.f:hover{border-color:var(--pink);background:rgba(255,77,157,.16)}
+.sortbtn.b:hover{border-color:var(--cyan);background:rgba(42,212,238,.16)}
+.tally{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;color:var(--dim);font-weight:700}
+
+/* ---------- writing ---------- */
+.ta{
+  width:100%;min-height:190px;padding:14px;border-radius:16px;resize:vertical;
+  border:3px solid var(--line);background:#0c0c1c;color:var(--ink);line-height:1.7;
+}
+.ta:focus{outline:none;border-color:var(--cyan)}
+.checkl{display:grid;gap:8px;margin:10px 0}
+.cbox{
+  display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:14px;
+  border:3px solid var(--line);background:var(--panel2);cursor:pointer;font-weight:600;text-align:left;
+  min-height:52px;color:var(--ink);
+}
+.cbox .bx{
+  flex:0 0 auto;width:32px;height:32px;border-radius:9px;border:3px solid var(--dim);
+  display:grid;place-items:center;font-weight:900;color:transparent;
+}
+.cbox[aria-pressed="true"]{border-color:var(--green);background:rgba(62,224,143,.12)}
+.cbox[aria-pressed="true"] .bx{background:var(--green);border-color:var(--green);color:#05170e}
+.counter{font-weight:800;color:var(--amber)}
+.teacherbox{border:4px solid var(--pink);border-radius:18px;padding:14px;background:rgba(255,77,157,.08);margin-top:14px}
+.codein{
+  width:100%;max-width:280px;min-height:60px;padding:10px 16px;border-radius:14px;text-align:center;
+  border:3px solid var(--pink);background:#0c0c1c;color:var(--ink);
+  font-size:1.5em;font-weight:900;letter-spacing:6px;
+}
+
+/* ---------- keypad ---------- */
+.vault{text-align:center}
+.lettersrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.lbox{
+  width:52px;height:60px;border-radius:12px;border:3px solid var(--line);
+  display:grid;place-items:center;font-size:1.5em;font-weight:900;background:#0c0c1c;color:var(--dim);
+}
+.lbox.got{border-color:var(--lime);color:var(--lime);background:rgba(168,230,58,.10)}
+.codedisplay{
+  font-size:1.7em;font-weight:900;letter-spacing:8px;min-height:60px;padding:10px;
+  border:4px dashed var(--amber);border-radius:16px;background:#0c0c1c;
+  margin:12px auto;max-width:520px;word-break:break-all;
+}
+.keys{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;max-width:560px;margin:0 auto}
+.key{
+  min-height:56px;border-radius:12px;border:3px solid var(--line);background:var(--panel2);
+  color:var(--ink);font-weight:900;font-size:1.05em;
+}
+.key:hover{border-color:var(--lime);background:rgba(168,230,58,.14)}
+.key.wide{grid-column:span 2;font-size:.85em}
+
+/* ---------- hints ---------- */
+.hintbtn{
+  min-height:48px;padding:8px 18px;border-radius:999px;font-weight:800;
+  background:rgba(42,212,238,.14);border:3px solid var(--cyan);color:var(--cyan);
+}
+.hintbox{border-left:8px solid var(--cyan);background:rgba(42,212,238,.10);border-radius:0 14px 14px 0;padding:10px 14px;margin-top:8px}
+
+/* ---------- escape screen ---------- */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:90;display:none}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{border:3px solid var(--line);border-radius:16px;padding:12px;text-align:center;background:rgba(255,255,255,.03)}
+.stat b{display:block;font-size:1.6em;color:var(--amber)}
+.stat span{font-size:.82em;color:var(--dim)}
+
+.hide{display:none !important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-width:820px){
+  .doors{grid-template-columns:repeat(3,1fr)}
+  .keys{grid-template-columns:repeat(6,1fr)}
+}
+@media (max-width:620px){
+  :root{--fs:19px;--pad:13px}
+  html.big{--fs:23px}
+  .doors{grid-template-columns:repeat(2,1fr)}
+  .pairgrid{grid-template-columns:1fr}
+  .opts.two{grid-template-columns:1fr}
+  .statgrid{grid-template-columns:1fr}
+  .keys{grid-template-columns:repeat(5,1fr)}
+  .hero .big{font-size:1.9em}
+  .wrap{padding:10px 10px 70px}
+}
+@media (max-width:380px){
+  .doors{grid-template-columns:1fr 1fr}
+  .keys{grid-template-columns:repeat(4,1fr)}
+  .lbox{width:44px;height:52px;font-size:1.2em}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<div class="topbar">
+  <div class="brand">
+    <span>🚪</span><span class="room-no">B.1.33</span>
+    <span class="sr">Escape room</span>
+    <span id="teamTag" class="pill lime hide"></span>
+  </div>
+  <div class="topbtns">
+    <span id="clock" class="clock hide">⏱️ 00:00</span>
+    <button class="tbtn" id="mapBtn">🗺️ Doors</button>
+    <button class="tbtn" id="bigBtn" aria-pressed="false">🔠 Bigger text</button>
+    <button class="tbtn" id="sndBtn" aria-pressed="true">🔊 Sound</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div id="screen"></div>
+</div>
+<script>
+"use strict";
+
+/* =========================================================
+   ESCAPE ROOM B.1.33
+   VU23521 Read and Write Simple Transactional Texts
+   Offline single file. No external dependencies. No storage APIs.
+   ========================================================= */
+
+var FINAL_CODE = "GOODMESSAGES";
+var TEACHER_CODE_1 = "7412";
+var TEACHER_CODE_2 = "5836";
+
+/* ---------- reusable message data ---------- */
+var DRIVING_SMS = {
+  from:"Westside Driving School",
+  sub:"Text message · today 9:04 am",
+  av:"WDS", col:"var(--cyan)",
+  lines:[
+    "Hello Rosa.",
+    "This is Westside Driving School in Bankstown.",
+    "Your next driving lesson is on Thursday 6 August at 2:30 pm.",
+    "Your teacher, Tony, will meet you outside Bankstown Library.",
+    "Please bring your learner licence. You cannot drive without it.",
+    "The lesson costs $75. You can pay by card in the car.",
+    "If you need to change the time, please call 9707 6318 before Wednesday.",
+    "Thank you. Westside Driving School"
+  ]
+};
+
+var ROOMS = [
+
+/* ============ ROOM 1 ============ */
+{
+  n:1, emoji:"🔑", letter:"G", acc:"var(--pink)",
+  title:"The Word Lock",
+  tag:"Vocabulary",
+  intro:"The classroom door will not open. 😱 On the door there is a lock with eight words on it. Match every word to the correct meaning to open the first lock.",
+  hints:[
+    "Read the meaning first, then look for the word that fits it.",
+    "Start with the words you know. Then only a few tiles are left."
+  ],
+  blocks:[
+    { kind:"pairs",
+      instruction:"Tap a word on the left. Then tap its meaning on the right. 🧠",
+      pairs:[
+        {w:"📅 booking",    m:"a time you keep for a service, for example a class or a haircut"},
+        {w:"❌ cancel",     m:"to stop a booking. You will not come."},
+        {w:"📦 delivery",   m:"when a driver brings something to your door"},
+        {w:"🛍️ collect",   m:"to go and get something"},
+        {w:"🚨 urgent",     m:"very important. You must do it now."},
+        {w:"✅ available",  m:"free, not busy. You can use it or book it."},
+        {w:"💬 reply",      m:"to answer a message"},
+        {w:"🧾 receipt",    m:"a paper or an email that shows you paid"}
+      ]
+    }
+  ]
+},
+
+/* ============ ROOM 2 ============ */
+{
+  n:2, emoji:"🧩", letter:"O", acc:"var(--purple)",
+  title:"The Word Bank Window",
+  tag:"Vocabulary in sentences",
+  intro:"The window has eight broken sentences on it. 🪟 Put the correct word in every gap. The words are in the purple word bank.",
+  hints:[
+    "Read the whole sentence before you choose. The words around the gap help you.",
+    "Two words are about time: delay and arrive. One word means you must do it now: urgent."
+  ],
+  blocks:[
+    { kind:"bank", words:["booking","cancel","delivery","collect","urgent","available","reply","receipt","delay","arrive"] },
+    { kind:"items", items:[
+      {t:"text", q:"My parcel is at the post office. I will ______ it after work.", a:["collect"]},
+      {t:"text", q:"The train is late. There is a ten minute ______.", a:["delay"]},
+      {t:"text", q:"Please ______ to this message before 4 pm today.", a:["reply"]},
+      {t:"text", q:"I cannot come on Friday, so I need to ______ my class.", a:["cancel"]},
+      {t:"text", q:"Keep your ______. You may need it to change the shoes.", a:["receipt"]},
+      {t:"text", q:"Is Doctor Haddad ______ on Tuesday morning?", a:["available"]},
+      {t:"text", q:"The bus will ______ at Central Station at 8:15 am.", a:["arrive"]},
+      {t:"text", q:"Please call me now. It is ______.", a:["urgent"]}
+    ]}
+  ]
+},
+
+/* ============ ROOM 3 ============ */
+{
+  n:3, emoji:"📱", letter:"O", acc:"var(--cyan)",
+  title:"The Phone on the Desk",
+  tag:"Reading a business message",
+  intro:"Someone left a phone on the desk. 📱 There is a message on it for Rosa. Read the message and find the details.",
+  hints:[
+    "The answer is always inside the message. Read it two times.",
+    "For the tap questions, tap the line of the message that gives you the answer."
+  ],
+  blocks:[
+    { kind:"sms", sms:DRIVING_SMS },
+    { kind:"items", items:[
+      {t:"mcq", q:"Who sent this message?", opts:["Rosa","Westside Driving School","Bankstown Library"], a:1},
+      {t:"text", q:"What day is the driving lesson?", a:["thursday","thursday 6 august","thursday 6th august"]},
+      {t:"text", q:"What time does the lesson start?", a:["2:30 pm","2:30pm","230pm","2.30 pm","2.30pm","2:30","2.30","half past two","14:30"]},
+      {t:"text", q:"How much does the lesson cost? (write the number)", a:["$75","75","75 dollars","$75.00"]},
+      {t:"tapline", q:"Tap the line that tells Rosa where she will meet Tony. 👆", a:3, of:"sms"},
+      {t:"tapline", q:"Tap the line that tells Rosa what she must bring. 👆", a:4, of:"sms"},
+      {t:"mcq", q:"Rosa is busy on Thursday. What must she do?", opts:[
+        "Nothing. She can just come next week.",
+        "Call 9707 6318 before Wednesday.",
+        "Wait for Tony at the library on Friday."], a:1},
+      {t:"mcq", q:"Why did the driving school write this message?", opts:[
+        "To sell Rosa a car.",
+        "To ask Rosa for a new phone number.",
+        "To tell Rosa about her lesson and give her the details."], a:2},
+      {t:"multi", q:"Which THREE things show this message is from a business, not a friend? (choose 3)", opts:[
+        "It gives the full business name.",
+        "It uses short forms like u and thx.",
+        "It gives a phone number.",
+        "It uses full polite sentences.",
+        "It has a laughing emoji."], a:[0,2,3]}
+    ]}
+  ]
+},
+
+/* ============ ROOM 4 ============ */
+{
+  n:4, emoji:"⏰", letter:"D", acc:"var(--amber)",
+  title:"The Clock Cupboard",
+  tag:"Grammar: past, present, future",
+  intro:"The cupboard has a clock lock on it. 🕰️ Look at the time words first. Then choose the correct verb.",
+  hints:[
+    "Time words tell you the verb: yesterday and last week = past. Now = verb + ing. Tomorrow and next week = future.",
+    "After will we use the base verb: I will call. Not: I will called."
+  ],
+  blocks:[
+    { kind:"note", tone:"cyan", html:"⏰ <b>Time words help you choose:</b> yesterday, last week (past) · now, at the moment (verb + ing) · every day, every Monday (present) · tomorrow, next Friday (will / going to)" },
+    { kind:"items", items:[
+      {t:"mcq", q:"Yesterday I ______ my booking at the clinic.", opts:["cancel","cancelled","will cancel"], a:1},
+      {t:"mcq", q:"Every Monday the class ______ at 9:00 am.", opts:["start","starts","started"], a:1},
+      {t:"mcq", q:"I ______ you tomorrow morning.", opts:["call","called","will call"], a:2},
+      {t:"mcq", q:"Please wait. Right now I ______ for the bus.", opts:["wait","am waiting","waited"], a:1},
+      {t:"mcq", q:"Last week the delivery ______ two days late.", opts:["is","was","will be"], a:1},
+      {t:"mcq", q:"Look, the driver ______ outside now.", opts:["waits","is waiting","waited"], a:1},
+      {t:"mcq", q:"Next Friday my daughter ______ to the dentist.", opts:["went","goes","is going"], a:2},
+      {t:"mcq", q:"The chemist ______ at 5:30 pm every day.", opts:["close","closes","closed"], a:1},
+      {t:"mcq", q:"I ______ my receipt last week, so I cannot return the shoes.", opts:["lose","lost","will lose"], a:1},
+      {t:"mcq", q:"I ______ collect the parcel after work today.", opts:["am going to","go","went"], a:0}
+    ]}
+  ]
+},
+
+/* ============ ROOM 5 ============ */
+{
+  n:5, emoji:"✍️", letter:"M", acc:"var(--lime)",
+  title:"The Whiteboard",
+  tag:"Grammar: write the verb",
+  intro:"The whiteboard is locked with a marker pen. 🖊️ Write the correct form of the verb in brackets. Type your answer in the box.",
+  hints:[
+    "Look for the time words first: yesterday, tomorrow, right now, every day.",
+    "For he, she and it in the present, add s: the office opens, my son finishes."
+  ],
+  blocks:[
+    { kind:"items", items:[
+      {t:"text", q:"Yesterday I ______ my bus. (miss)", a:["missed"]},
+      {t:"text", q:"Tomorrow I ______ the clinic. (call)", a:["will call","am going to call"]},
+      {t:"text", q:"Please wait. Right now I ______ on the train. (sit)", a:["am sitting"]},
+      {t:"text", q:"Every day the post office ______ at 9 am. (open)", a:["opens"]},
+      {t:"text", q:"Last night my phone ______ flat. (be)", a:["was"]},
+      {t:"text", q:"Next week we ______ a new unit in class. (start)", a:["will start","are going to start","start"]},
+      {t:"text", q:"Sorry, I ______ your message yesterday. (not get)", a:["did not get","didnt get","did not get it"]},
+      {t:"text", q:"On Fridays my son ______ school at 2:30 pm. (finish)", a:["finishes"]}
+    ]}
+  ]
+},
+
+/* ============ ROOM 6 ============ */
+{
+  n:6, emoji:"🐛", letter:"E", acc:"var(--red)",
+  title:"The Bug in the Message",
+  tag:"Fix the mistakes",
+  intro:"Oh no! 🐛 A bug got into six messages. Every message has ONE wrong word. Tap the wrong word, then choose the correct word.",
+  hints:[
+    "Read the sentence out loud. The wrong word will sound strange.",
+    "Look at the time word in the sentence. Does the verb match the time?"
+  ],
+  blocks:[
+    { kind:"wordfix", items:[
+      {words:["Yesterday","I","go","to","the","chemist."], bad:2, fixes:["went","going","will go"], a:0},
+      {words:["The","shop","open","at","9","am","every","day."], bad:2, fixes:["opened","opens","opening"], a:1},
+      {words:["I","will","called","you","tomorrow."], bad:2, fixes:["call","calling","calls"], a:0},
+      {words:["I","am","wait","outside","now."], bad:2, fixes:["waited","waiting","waits"], a:1},
+      {words:["Next","week","I","sended","the","form."], bad:3, fixes:["will send","sent","sending"], a:0},
+      {words:["She","cancel","her","booking","yesterday."], bad:1, fixes:["cancels","will cancel","cancelled"], a:2}
+    ]}
+  ]
+},
+
+/* ============ ROOM 7 ============ */
+{
+  n:7, emoji:"🧊", letter:"S", acc:"var(--blue)",
+  title:"The Jumbled Message",
+  tag:"Writing: order and layout",
+  intro:"Grace wrote a message to her landlord, but the lines fell on the floor! 🧊 Tap the lines in the correct order, from the start of the message to the end.",
+  hints:[
+    "A good message starts with a greeting and ends with thank you and your name.",
+    "Say who you are first. Then say the problem. Then ask for help."
+  ],
+  blocks:[
+    { kind:"order",
+      instruction:"Tap the lines in the correct order. 1 is the first line of the message.",
+      correct:[
+        "Hello Mr Novak,",
+        "This is Grace Mbeki from Unit 4, 22 Foster Street.",
+        "The hot water tap in the kitchen is broken.",
+        "Water drips all night, so I cannot sleep.",
+        "Could you please send a plumber this week?",
+        "I am home after 3 pm every day.",
+        "Thank you, Grace"
+      ],
+      shown:[2,5,0,4,1,3,6]
+    }
+  ]
+},
+
+/* ============ ROOM 8 ============ */
+{
+  n:8, emoji:"👔", letter:"S", acc:"var(--pink)",
+  title:"Friend or Business?",
+  tag:"Tone and audience",
+  intro:"Eight lines from eight different messages are on the floor. 👔🧢 Who is each line for? A friend, or a business? Sort them all.",
+  hints:[
+    "To a friend we write: Hey, Hi, No worries, See ya, Wanna.",
+    "To a business we write: Hello, Dear, Could you please, Kind regards, and our full name."
+  ],
+  blocks:[
+    { kind:"sort",
+      leftLabel:"🧢 To a FRIEND", rightLabel:"👔 To a BUSINESS",
+      cards:[
+        {txt:"Hey! U free tonight?", a:"L"},
+        {txt:"Could you please confirm my booking?", a:"R"},
+        {txt:"No worries, see ya Saturday.", a:"L"},
+        {txt:"I am writing about my delivery on Tuesday.", a:"R"},
+        {txt:"Thank you very much for your time. Kind regards, Rosa Silva", a:"R"},
+        {txt:"Running a bit late, sorry!", a:"L"},
+        {txt:"Dear Mr Novak, I am writing about the broken kitchen tap.", a:"R"},
+        {txt:"Wanna grab lunch after class?", a:"L"}
+      ]
+    }
+  ]
+},
+
+/* ============ ROOM 9 ============ */
+{
+  n:9, emoji:"🧑‍🏫", letter:"A", acc:"var(--amber)",
+  title:"The Teacher's Lock",
+  tag:"WRITING · Teacher check 1",
+  teacher:1,
+  intro:"This lock needs a real message. ✍️ Write it together in your group. Then show it to your teacher. Your teacher has the secret code. 🔐",
+  hints:[
+    "Use the plan: who you are, why you are writing, the day and time, your polite question, thank you.",
+    "Polite question pattern: Could I please come on another day?"
+  ],
+  blocks:[
+    { kind:"write",
+      task:"📝 <b>WRITING TASK 1: A message to a business</b><br>Your group booked a free computer class at Rockdale Community Centre. It is on <b>Saturday at 10:00 am</b>. Now you must work on Saturday morning, so you cannot come.<br><br>Write a short message to the community centre. Say sorry, say why, and ask for another day. Write <b>four or five sentences</b>.",
+      to:"Rockdale Community Centre", av:"RCC", col:"var(--amber)",
+      minWords:30,
+      placeholder:"Hello, my name is ...",
+      checklist:[
+        "My message begins with a greeting such as Hello or Dear.",
+        "I said who I am.",
+        "I said which class and which day I mean.",
+        "I gave a clear reason.",
+        "I asked a polite question with Could I please ... ?",
+        "I said thank you and wrote my name at the end.",
+        "Every sentence starts with a capital letter.",
+        "Every sentence finishes with a full stop or a question mark.",
+        "I used the correct verb for the time (past, present or future)."
+      ],
+      code:TEACHER_CODE_1
+    }
+  ]
+},
+
+/* ============ ROOM 10 ============ */
+{
+  n:10, emoji:"🚨", letter:"G", acc:"var(--red)",
+  title:"The Scam Alarm",
+  tag:"Reading safely",
+  intro:"The alarm is ringing! 🚨 Five messages arrived at the same time. For every message, choose the safe action. Then find the warning signs.",
+  hints:[
+    "A real business never asks for your bank details in a text message.",
+    "Ask yourself: does this message ask me a question? If yes, it needs a reply."
+  ],
+  blocks:[
+    { kind:"note", tone:"red", html:"🛑 <b>Safe action:</b> never tap a link you do not know. Never send your bank details. Check with a phone number you already have." },
+    { kind:"smscard", sms:{from:"AusPost Delivery", sub:"Text message · 3:04 am", av:"AP", col:"var(--red)",
+      lines:["Your parsel is stoped. You must pay a fee of $2.10 today or we send it back.","Pay here: auspost-fee-pay.info/2210","Do not tell anyone about this."]}},
+    { kind:"items", items:[
+      {t:"mcq", q:"Message 1 (AusPost). What should you do?", opts:[
+        "Reply and pay the fee.",
+        "Do not reply. This is a scam. 🚫",
+        "Tap the link and check."], a:1},
+      {t:"multi", q:"Which FOUR things show message 1 is a scam? (choose 4)", opts:[
+        "There are spelling mistakes (parsel, stoped).",
+        "It has a link you do not know.",
+        "It arrived at 3:04 am.",
+        "It tells you to keep it secret.",
+        "It says the word delivery."], a:[0,1,2,3]}
+    ]},
+    { kind:"smscard", sms:{from:"Lakeview Dental", sub:"Text message · today 8:10 am", av:"LD", col:"var(--cyan)",
+      lines:["Hello Mrs Petrou. This is Lakeview Dental.","You have a check up on Tuesday 11 August at 10:15 am.","Please reply YES to confirm, or call us on 5550 4412."]}},
+    { kind:"items", items:[
+      {t:"mcq", q:"Message 2 (Lakeview Dental). What should you do?", opts:[
+        "Reply YES to confirm. ✅",
+        "Do not reply. This is a scam.",
+        "Nothing. No answer is needed."], a:0},
+      {t:"mcq", q:"How do you know message 2 is real?", opts:[
+        "It uses your name, gives a date and time, and gives a phone number.",
+        "It arrived in the morning.",
+        "It has a link in it."], a:0}
+    ]},
+    { kind:"smscard", sms:{from:"TAFE NSW Class Notice", sub:"Text message · today 7:45 am", av:"TN", col:"var(--purple)",
+      lines:["Good morning everyone.","Your class today is in room B.1.33, not B.2.10.","See you at 9 am."]}},
+    { kind:"items", items:[
+      {t:"mcq", q:"Message 3 (class notice). What should you do?", opts:[
+        "Reply and ask for money back.",
+        "Do not reply. This is a scam.",
+        "Read it and go to the right room. No reply is needed. 👍"], a:2}
+    ]},
+    { kind:"smscard", sms:{from:"myGov Refund", sub:"Text message · 2:19 am", av:"MG", col:"var(--red)",
+      lines:["URGENT!! You have a tax refund of $1,428.00 waiting.","Send us your bank account number and card number NOW to get your money.","If you do not answer today you will lose it."]}},
+    { kind:"items", items:[
+      {t:"mcq", q:"Message 4 (myGov Refund). What should you do?", opts:[
+        "Send your bank details quickly.",
+        "Do not reply. This is a scam. 🚫",
+        "Reply and ask for more time."], a:1},
+      {t:"mcq", q:"What is the biggest warning sign in message 4?", opts:[
+        "It asks for your bank account number and card number.",
+        "It uses the word refund.",
+        "It is a short message."], a:0}
+    ]},
+    { kind:"smscard", sms:{from:"Danny", sub:"Text message · today 3:12 pm", av:"D", col:"var(--green)",
+      lines:["Hey! Are you coming to class tomorrow?","I am at the Bankstown shops right now.","Do you want to grab a coffee at about 4? No worries if you are busy."]}},
+    { kind:"items", items:[
+      {t:"mcq", q:"Message 5 (Danny). What should you do?", opts:[
+        "Do not reply. This is a scam.",
+        "Nothing. No answer is needed.",
+        "Reply to your friend and say yes or no. 💬"], a:2}
+    ]}
+  ]
+},
+
+/* ============ ROOM 11 ============ */
+{
+  n:11, emoji:"😊", letter:"E", acc:"var(--green)",
+  title:"The Politeness Lock",
+  tag:"Tone and polite language",
+  intro:"This lock only opens for polite English. 😊 A clinic sent this message: <i>Hello. We must move your appointment to Friday at 11 am. Please reply.</i> Put the four replies in order, from the BEST reply to the WORST reply.",
+  hints:[
+    "A good reply is polite, gives your name, and answers the question clearly.",
+    "The worst reply is angry. An angry message does not answer the question."
+  ],
+  blocks:[
+    { kind:"order",
+      instruction:"Tap the replies in order. 1 is the BEST reply. 4 is the WORST reply.",
+      correct:[
+        "\"Hello, thank you. Friday at 11 am is fine for me. Rosa Silva\"",
+        "\"Hello, sorry, I work on Friday morning. Could I please come on Thursday? Rosa Silva\"",
+        "\"ok\"",
+        "\"Why do you keep changing my times? This is not good enough.\""
+      ],
+      shown:[2,0,3,1]
+    },
+    { kind:"items", items:[
+      {t:"mcq", q:"Make it polite: \"Send me the address.\"", opts:[
+        "Send the address now.",
+        "Could you please send me the address?",
+        "Address please!!"], a:1},
+      {t:"mcq", q:"Make it polite: \"I want a new time.\"", opts:[
+        "Could I please have a new time?",
+        "Give me a new time.",
+        "New time. Today."], a:0},
+      {t:"mcq", q:"Make it polite: \"Answer now.\"", opts:[
+        "Answer me today!",
+        "Why do you not answer?",
+        "Could you please reply today? Thank you."], a:2},
+      {t:"mcq", q:"You are writing to your teacher. Which ending is best?", opts:[
+        "See ya!",
+        "Thank you. Kind regards, Rosa Silva",
+        "bye"], a:1}
+    ]}
+  ]
+},
+
+/* ============ ROOM 12 ============ */
+{
+  n:12, emoji:"🏃", letter:"S", acc:"var(--purple)",
+  title:"The Last Lock",
+  tag:"WRITING · Teacher check 2",
+  teacher:2,
+  intro:"One lock is left! 🔐 Write one more message together. This one is for a friend, so the words are friendly. Show it to your teacher to get the last code.",
+  hints:[
+    "To a friend you can write: Hi, Hey, sorry, no worries, see you soon.",
+    "Say sorry, then say why (use the past or verb + ing), then give the new time (use will)."
+  ],
+  blocks:[
+    { kind:"write",
+      task:"📝 <b>WRITING TASK 2: A message to a friend</b><br>You agreed to meet your friend <b>Sam at 6:00 pm at Burwood Station</b>. Your bus is stuck in traffic on Parramatta Road. You will be about twenty minutes late.<br><br>Write a short, friendly message to Sam. Say sorry, say why, and give the new time. Write <b>three or four sentences</b>.",
+      to:"Sam", av:"S", col:"var(--purple)",
+      minWords:20,
+      placeholder:"Hi Sam, sorry ...",
+      checklist:[
+        "My message begins with a friendly greeting such as Hi or Hey.",
+        "I said sorry.",
+        "I said why I am late.",
+        "I gave the new time with will.",
+        "I used friendly words, not business words.",
+        "Every sentence starts with a capital letter.",
+        "Every sentence finishes with a full stop or a question mark.",
+        "I wrote my name at the end."
+      ],
+      code:TEACHER_CODE_2
+    }
+  ]
+}
+
+];
+</script>
+<script>
+"use strict";
+
+/* ================= STATE ================= */
+var S = {
+  team:"", started:0, timerOn:false, sound:true,
+  unlocked:1, solved:{}, hints:0, wrongs:0,
+  rs:{}, escaped:false
+};
+var el = function(id){ return document.getElementById(id); };
+var screenEl = el("screen");
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function shuffle(a){ var r=a.slice(),i,j,t; for(i=r.length-1;i>0;i--){ j=Math.floor(Math.random()*(i+1)); t=r[i]; r[i]=r[j]; r[j]=t; } return r; }
+function norm(s){
+  return String(s).toLowerCase()
+    .replace(/[\u2018\u2019\u02bc']/g,"").replace(/[\u201c\u201d]/g,'"')
+    .replace(/[.,!?;:"]/g,"").replace(/\s+/g," ").trim();
+}
+function roomTotal(r){
+  var t=0;
+  r.blocks.forEach(function(b){
+    if(b.kind==="pairs") t+=b.pairs.length;
+    else if(b.kind==="items") t+=b.items.length;
+    else if(b.kind==="wordfix") t+=b.items.length;
+    else if(b.kind==="order") t+=1;
+    else if(b.kind==="sort") t+=b.cards.length;
+    else if(b.kind==="write") t+=1;
+  });
+  return t;
+}
+function rst(n){
+  if(!S.rs[n]) S.rs[n]={ done:0, total:roomTotal(ROOMS[n-1]), hintsShown:0, extra:{} };
+  return S.rs[n];
+}
+
+/* ================= SOUND ================= */
+var AC=null;
+function tone(freq,dur,type,vol,delay){
+  if(!S.sound) return;
+  try{
+    if(!AC){ var C=window.AudioContext||window.webkitAudioContext; if(!C) return; AC=new C(); }
+    var t0=AC.currentTime+(delay||0);
+    var o=AC.createOscillator(), g=AC.createGain();
+    o.type=type||"sine"; o.frequency.setValueAtTime(freq,t0);
+    g.gain.setValueAtTime(0,t0);
+    g.gain.linearRampToValueAtTime(vol||0.16,t0+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+    o.connect(g); g.connect(AC.destination); o.start(t0); o.stop(t0+dur+0.05);
+  }catch(e){}
+}
+function sGood(){ tone(660,0.12,"triangle",0.14,0); tone(880,0.16,"triangle",0.13,0.10); }
+function sBad(){ tone(150,0.26,"sawtooth",0.10,0); }
+function sUnlock(){ [523,659,784,1047].forEach(function(f,i){ tone(f,0.24,"triangle",0.15,i*0.11); }); }
+function sEscape(){ [523,659,784,1047,1319,1047,1319,1568].forEach(function(f,i){ tone(f,0.34,"triangle",0.16,i*0.14); }); }
+
+/* ================= TIMER ================= */
+function tick(){
+  if(!S.timerOn || !S.started) return;
+  var s=Math.floor((Date.now()-S.started)/1000);
+  var m=Math.floor(s/60), ss=s%60;
+  el("clock").textContent="⏱️ "+(m<10?"0":"")+m+":"+(ss<10?"0":"")+ss;
+}
+setInterval(tick,1000);
+function elapsedText(){
+  if(!S.started) return "0:00";
+  var s=Math.floor((Date.now()-S.started)/1000);
+  return Math.floor(s/60)+":"+((s%60)<10?"0":"")+(s%60);
+}
+
+/* ================= CONFETTI ================= */
+var cv=el("confetti"), cx=cv.getContext("2d"), parts=[], raf=null;
+function fireConfetti(){
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce) return;
+  cv.style.display="block";
+  cv.width=window.innerWidth; cv.height=window.innerHeight;
+  var cols=["#ff4d9d","#2ad4ee","#a8e63a","#ffc233","#b18bff","#3ee08f","#5aa9ff","#ffffff"];
+  var emo=["🎉","🎊","⭐","🔑","💬","✅","🥳","📱"];
+  parts=[];
+  for(var i=0;i<210;i++){
+    parts.push({
+      x:Math.random()*cv.width, y:-40-Math.random()*cv.height*0.6,
+      vx:(Math.random()-0.5)*3.4, vy:2+Math.random()*4.2,
+      w:8+Math.random()*12, h:6+Math.random()*10,
+      rot:Math.random()*6.28, vr:(Math.random()-0.5)*0.28,
+      c:cols[i%cols.length], e:(i%7===0)?emo[i%emo.length]:null, life:0
+    });
+  }
+  if(raf) cancelAnimationFrame(raf);
+  loopC();
+  setTimeout(function(){ if(raf) cancelAnimationFrame(raf); raf=null; cx.clearRect(0,0,cv.width,cv.height); cv.style.display="none"; }, 9000);
+}
+function loopC(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  for(var i=0;i<parts.length;i++){
+    var p=parts[i];
+    p.life++; p.vy+=0.055; p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr;
+    if(p.y>cv.height+60){ p.y=-40; p.x=Math.random()*cv.width; p.vy=2+Math.random()*3; }
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.rot);
+    if(p.e){ cx.font="26px serif"; cx.textAlign="center"; cx.fillText(p.e,0,0); }
+    else { cx.fillStyle=p.c; cx.fillRect(-p.w/2,-p.h/2,p.w,p.h); }
+    cx.restore();
+  }
+  raf=requestAnimationFrame(loopC);
+}
+window.addEventListener("resize",function(){ if(cv.style.display==="block"){ cv.width=window.innerWidth; cv.height=window.innerHeight; } });
+
+/* ================= SHARED UI BITS ================= */
+function progressHTML(){
+  var n=Object.keys(S.solved).length, pct=Math.round(n/ROOMS.length*100);
+  return '<div class="progwrap"><div class="progtop">'+
+    '<span>🔓 Locks opened: '+n+' of '+ROOMS.length+'</span>'+
+    '<span>'+pct+'%</span></div>'+
+    '<div class="progbar"><div class="progfill" style="width:'+pct+'%"></div></div></div>';
+}
+function phoneHTML(sms, tapable){
+  var h='<div class="phone"><div class="bar">'+
+    '<div class="av" style="background:'+sms.col+'">'+esc(sms.av)+'</div>'+
+    '<div class="who">'+esc(sms.from)+'<small>'+esc(sms.sub)+'</small></div></div><div class="body">';
+  sms.lines.forEach(function(l,i){
+    h+='<div class="bub'+(tapable?' tapable':'')+'" data-line="'+i+'">'+esc(l)+'</div>';
+  });
+  h+='</div><div class="meta">📶 Message received</div></div>';
+  return h;
+}
+
+/* ================= START SCREEN ================= */
+function renderStart(){
+  screenEl.innerHTML =
+  '<div class="card hero accent" style="--acc:var(--pink)">'+
+    '<div class="emojirow">🚪🔐📱💬✍️🎉</div>'+
+    '<div class="big gradtext">ESCAPE ROOM B.1.33</div>'+
+    '<h2 style="color:var(--amber)">The door is locked! 😱</h2>'+
+    '<p style="font-size:1.06em">It is 9 am at TAFE. Your class walks into room <b>B.1.33</b>. The door closes behind you. 🚪💥</p>'+
+    '<p style="font-size:1.06em">A message comes to the class phone:</p>'+
+    phoneHTML({from:"The Lock Keeper 🔐", sub:"Text message · today 9:00 am", av:"🔐", col:"var(--pink)", lines:[
+      "Good morning, EAL Level 2. 👋",
+      "You are locked in room B.1.33.",
+      "There are 12 locks on this door.",
+      "Every lock is a puzzle about text messages.",
+      "Open a lock and you get one letter. 🔤",
+      "Collect all 12 letters and type the secret word.",
+      "Two locks need your teacher. You must write a real message and show it to them. ✍️",
+      "Good luck. Work together! 🤝"
+    ]},false)+
+    '<div class="note cyan"><b>🤝 How to play in your group</b><br>'+
+    '▸ Work in a small group of two, three or four people.<br>'+
+    '▸ Take turns. Everybody reads. Everybody writes.<br>'+
+    '▸ Talk about your answer in English before you tap it.<br>'+
+    '▸ Stuck? Tap the blue 💡 hint button. It is free!<br>'+
+    '▸ Rooms 9 and 12 need a teacher code. Call your teacher over. 🧑‍🏫</div>'+
+    '<div class="card" style="margin-top:14px">'+
+      '<h3>👥 Your group name</h3>'+
+      '<input class="tin" id="teamIn" maxlength="26" placeholder="Team Bankstown" autocomplete="off">'+
+      '<div class="btnrow" style="align-items:center">'+
+        '<button class="tbtn" id="timerToggle" aria-pressed="false">⏱️ Show a timer (just for fun)</button>'+
+      '</div>'+
+    '</div>'+
+    '<div class="btnrow" style="justify-content:center">'+
+      '<button class="btn pink" id="startBtn" style="font-size:1.2em;padding:16px 34px">🚀 START THE ESCAPE</button>'+
+    '</div>'+
+  '</div>';
+
+  el("timerToggle").onclick=function(){
+    S.timerOn=!S.timerOn;
+    this.setAttribute("aria-pressed",S.timerOn?"true":"false");
+    el("clock").classList.toggle("hide",!S.timerOn);
+  };
+  el("startBtn").onclick=function(){
+    var v=el("teamIn").value.trim();
+    S.team=v||"Team B.1.33";
+    el("teamTag").textContent="👥 "+S.team;
+    el("teamTag").classList.remove("hide");
+    S.started=Date.now(); tick();
+    sUnlock(); renderMap();
+  };
+}
+
+/* ================= MAP SCREEN ================= */
+function renderMap(){
+  var h='<div class="card accent" style="--acc:var(--amber)">'+
+    '<h1>🚪 The 12 locks on door B.1.33</h1>'+
+    '<p class="sub">Tap the glowing door 🟡 to open the next lock. Green doors ✅ are finished. You can go back and read them again.</p>'+
+    progressHTML()+
+    '<div class="doors">';
+  ROOMS.forEach(function(r){
+    var cls = S.solved[r.n] ? "done" : (r.n<=S.unlocked ? "open" : "locked");
+    h+='<button class="door '+cls+'" data-go="'+r.n+'"'+(cls==="locked"?' disabled':'')+'>'+
+       (S.solved[r.n]?'<span class="tick">✅</span>':'')+
+       (S.solved[r.n]?'<span class="letter">'+r.letter+'</span>':'')+
+       '<span class="dnum">LOCK '+r.n+'</span>'+
+       '<span class="demo">'+(cls==="locked"?"🔒":r.emoji)+'</span>'+
+       '<span class="dname">'+esc(r.title)+'</span></button>';
+  });
+  h+='</div>';
+
+  var all=Object.keys(S.solved).length===ROOMS.length;
+  h+='<div class="note '+(all?'green':'')+'" style="margin-top:16px">'+
+     (all?'<b>🎉 All 12 locks are open!</b> Now go to the door and type the secret word.'
+         :'<b>🔤 Your letters so far:</b> collect one letter from every lock.')+
+     '</div>'+
+     '<div class="lettersrow">';
+  ROOMS.forEach(function(r){
+    h+='<div class="lbox'+(S.solved[r.n]?' got':'')+'">'+(S.solved[r.n]?r.letter:"?")+'</div>';
+  });
+  h+='</div>';
+  if(all){
+    h+='<div class="btnrow" style="justify-content:center"><button class="btn amber" id="toVault" style="font-size:1.15em;padding:16px 30px">🚪 GO TO THE DOOR</button></div>';
+  }
+  h+='</div>';
+  screenEl.innerHTML=h;
+  window.scrollTo(0,0);
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-go]"),function(b){
+    b.onclick=function(){ renderRoom(parseInt(b.getAttribute("data-go"),10)); };
+  });
+  if(el("toVault")) el("toVault").onclick=renderVault;
+}
+
+/* ================= ROOM SCREEN ================= */
+function renderRoom(n){
+  var r=ROOMS[n-1], st=rst(n);
+  var h='<div class="card accent" style="--acc:'+r.acc+'">'+
+    '<div class="inline" style="justify-content:space-between">'+
+      '<span class="pill amber">🔐 Lock '+r.n+' of 12</span>'+
+      '<span class="pill cyan">'+esc(r.tag)+'</span>'+
+    '</div>'+
+    '<h1 style="margin-top:10px">'+r.emoji+' '+esc(r.title)+'</h1>'+
+    '<p style="font-size:1.05em">'+r.intro+'</p>'+
+    '<div class="inline"><button class="hintbtn" id="hintBtn">💡 I need a hint</button>'+
+    '<span class="sub" id="roomCount">✔️ '+st.done+' of '+st.total+' correct</span></div>'+
+    '<div id="hintZone"></div>'+
+  '</div><div id="blocks"></div>'+
+  '<div class="card" id="lockZone"></div>'+
+  '<div class="btnrow"><button class="btn ghost" id="backMap">🗺️ Back to the doors</button></div>';
+  screenEl.innerHTML=h;
+  window.scrollTo(0,0);
+
+  el("backMap").onclick=renderMap;
+  el("hintBtn").onclick=function(){
+    var i=st.hintsShown, z=el("hintZone"), d=document.createElement("div");
+    d.className="hintbox";
+    if(i>=r.hints.length){
+      if(!z.getAttribute("data-end")){
+        z.setAttribute("data-end","1");
+        d.innerHTML="💡 That is every hint for this lock. Ask another group, or ask your teacher. 🧑‍🏫";
+        z.appendChild(d);
+      }
+      return;
+    }
+    st.hintsShown++; S.hints++;
+    d.innerHTML="💡 <b>Hint "+(i+1)+":</b> "+r.hints[i];
+    z.appendChild(d);
+  };
+
+  var bz=el("blocks");
+  r.blocks.forEach(function(b,bi){
+    var box=document.createElement("div");
+    if(b.kind==="note"){ box.className="note "+(b.tone||""); box.innerHTML=b.html; }
+    else if(b.kind==="sms"||b.kind==="smscard"){ box.className="card"; box.innerHTML=phoneHTML(b.sms,false); }
+    else if(b.kind==="bank"){
+      box.className="card";
+      box.innerHTML='<h3>💜 Word bank</h3><div class="bank">'+b.words.map(function(w){ return '<span class="chip">'+esc(w)+'</span>'; }).join("")+'</div>';
+    }
+    else { box.className="card"; }
+    bz.appendChild(box);
+    if(b.kind==="pairs") buildPairs(box,b,n);
+    if(b.kind==="items") buildItems(box,b,n,r);
+    if(b.kind==="wordfix") buildWordFix(box,b,n);
+    if(b.kind==="order") buildOrder(box,b,n,bi);
+    if(b.kind==="sort") buildSort(box,b,n);
+    if(b.kind==="write") buildWrite(box,b,n);
+  });
+  refreshLock(n);
+}
+
+function bump(n){
+  var st=rst(n);
+  st.done++;
+  if(el("roomCount")) el("roomCount").textContent="✔️ "+st.done+" of "+st.total+" correct";
+  sGood();
+  refreshLock(n);
+}
+function refreshLock(n){
+  var r=ROOMS[n-1], st=rst(n), z=el("lockZone");
+  if(!z) return;
+  if(st.done>=st.total){
+    if(!S.solved[n]){
+      S.solved[n]=true;
+      if(S.unlocked < Math.min(n+1,ROOMS.length)) S.unlocked=Math.min(n+1,ROOMS.length);
+      sUnlock();
+    }
+    var nxt=n<ROOMS.length?'<button class="btn cyan" id="nextRoom">➡️ Go to lock '+(n+1)+'</button>':'<button class="btn amber" id="toVault2">🚪 GO TO THE DOOR</button>';
+    z.innerHTML='<div class="hero"><div class="emojirow">🎉🔓✨</div>'+
+      '<h2 style="color:var(--green)">LOCK '+n+' IS OPEN!</h2>'+
+      '<p>You solved every question. Well done! 👏</p>'+
+      '<p style="font-size:1.1em">Your letter for the secret word is:</p>'+
+      '<div class="lbox got" style="margin:0 auto;width:76px;height:86px;font-size:2.3em">'+r.letter+'</div>'+
+      '<div class="btnrow" style="justify-content:center">'+nxt+
+      '<button class="btn ghost" id="backMap2">🗺️ Back to the doors</button></div></div>';
+    if(el("nextRoom")) el("nextRoom").onclick=function(){ renderRoom(n+1); };
+    if(el("toVault2")) el("toVault2").onclick=renderVault;
+    if(el("backMap2")) el("backMap2").onclick=renderMap;
+  } else {
+    z.innerHTML='<div class="hero"><div class="emojirow">🔒</div><p class="sub">Answer every question correctly to open this lock.<br>'+
+      '<b style="color:var(--amber)">'+(st.total-st.done)+'</b> to go.</p></div>';
+  }
+}
+</script>
+<script>
+"use strict";
+var UID=0;
+
+/* ================= 1. PAIRS ================= */
+function buildPairs(box,b,n){
+  var uid=++UID;
+  var words=shuffle(b.pairs.map(function(p,i){ return {i:i,txt:p.w}; }));
+  var means=shuffle(b.pairs.map(function(p,i){ return {i:i,txt:p.m}; }));
+  var h='<h3>🔑 Match the word to the meaning</h3><p class="sub">'+esc(b.instruction)+'</p>'+
+    '<div class="pairgrid"><div class="pcol"><h4>WORDS</h4>';
+  words.forEach(function(w){ h+='<button class="ptile" data-side="w" data-i="'+w.i+'"><span class="w">'+esc(w.txt)+'</span></button>'; });
+  h+='</div><div class="pcol"><h4>MEANINGS</h4>';
+  means.forEach(function(m){ h+='<button class="ptile" data-side="m" data-i="'+m.i+'">'+esc(m.txt)+'</button>'; });
+  h+='</div></div><div class="fb info" id="pfb'+uid+'">Tap a word, then tap its meaning. 👆</div>';
+  box.innerHTML=h;
+
+  var pick=null, fb=box.querySelector("#pfb"+uid);
+  Array.prototype.forEach.call(box.querySelectorAll(".ptile"),function(t){
+    t.onclick=function(){
+      if(t.classList.contains("matched")) return;
+      var side=t.getAttribute("data-side"), idx=t.getAttribute("data-i");
+      if(!pick){
+        Array.prototype.forEach.call(box.querySelectorAll(".ptile.sel"),function(x){ x.classList.remove("sel"); });
+        t.classList.add("sel"); pick={side:side,idx:idx,node:t};
+        fb.className="fb info"; fb.textContent="Now tap the "+(side==="w"?"meaning":"word")+" that goes with it. 👉";
+        return;
+      }
+      if(pick.side===side){ pick.node.classList.remove("sel"); t.classList.add("sel"); pick={side:side,idx:idx,node:t}; return; }
+      if(pick.idx===idx){
+        pick.node.classList.remove("sel"); pick.node.classList.add("matched"); t.classList.add("matched");
+        fb.className="fb ok"; fb.textContent="✅ Correct! Good match.";
+        pick=null; bump(n);
+      } else {
+        var a=pick.node; a.classList.add("miss"); t.classList.add("miss");
+        fb.className="fb no"; fb.textContent="❌ Not a match. Read the meaning again and try another word.";
+        sBad(); S.wrongs++;
+        setTimeout(function(){ a.classList.remove("miss"); a.classList.remove("sel"); t.classList.remove("miss"); },420);
+        pick=null;
+      }
+    };
+  });
+}
+
+/* ================= 2. ITEMS ================= */
+function buildItems(box,b,n,room){
+  var smsBlock=null;
+  room.blocks.forEach(function(x){ if((x.kind==="sms")&&!smsBlock) smsBlock=x; });
+  box.innerHTML='<h3>❓ Answer every question</h3>';
+  b.items.forEach(function(it,i){
+    var node=document.createElement("div");
+    node.className="item";
+    box.appendChild(node);
+    if(it.t==="mcq") mkMcq(node,it,i,n);
+    else if(it.t==="text") mkText(node,it,i,n);
+    else if(it.t==="multi") mkMulti(node,it,i,n);
+    else if(it.t==="tapline") mkTapline(node,it,i,n,smsBlock);
+  });
+}
+function qhead(i,q){
+  return '<div class="qhead"><div class="qnum">'+(i+1)+'</div><div class="qtext">'+q+'</div></div>';
+}
+function mkMcq(node,it,i,n){
+  var h=qhead(i,esc(it.q))+'<div class="opts">';
+  it.opts.forEach(function(o,k){ h+='<button class="opt" data-k="'+k+'"><span class="lab">'+"abcde".charAt(k)+'</span><span>'+esc(o)+'</span></button>'; });
+  h+='</div><div class="fb info hide"></div>';
+  node.innerHTML=h;
+  var fb=node.querySelector(".fb"), done=false;
+  Array.prototype.forEach.call(node.querySelectorAll(".opt"),function(btn){
+    btn.onclick=function(){
+      if(done) return;
+      var k=parseInt(btn.getAttribute("data-k"),10);
+      fb.classList.remove("hide");
+      if(k===it.a){
+        done=true; btn.classList.add("ok"); node.classList.add("right");
+        Array.prototype.forEach.call(node.querySelectorAll(".opt"),function(x){ x.classList.add("locked"); });
+        fb.className="fb ok"; fb.textContent="✅ Correct!";
+        bump(n);
+      } else {
+        btn.classList.add("no"); node.classList.add("wrong");
+        fb.className="fb no"; fb.textContent="❌ Not this one. Read it again and try another answer.";
+        sBad(); S.wrongs++;
+        setTimeout(function(){ node.classList.remove("wrong"); btn.classList.remove("no"); },500);
+      }
+    };
+  });
+}
+function mkText(node,it,i,n){
+  node.innerHTML=qhead(i,esc(it.q))+
+    '<div class="inline"><input class="tin" style="max-width:340px" autocomplete="off" spellcheck="false" placeholder="Type your answer">'+
+    '<button class="btn cyan" style="min-height:52px;padding:10px 20px">✔️ Check</button></div>'+
+    '<div class="fb info hide"></div>';
+  var inp=node.querySelector("input"), btn=node.querySelector("button"), fb=node.querySelector(".fb"), done=false, tries=0;
+  function go(){
+    if(done) return;
+    var v=norm(inp.value);
+    fb.classList.remove("hide");
+    if(!v){ fb.className="fb info"; fb.textContent="✍️ Write your answer in the box first."; return; }
+    var ok=it.a.some(function(a){ return norm(a)===v; });
+    if(ok){
+      done=true; inp.classList.add("ok"); inp.readOnly=true; btn.disabled=true; node.classList.add("right");
+      fb.className="fb ok"; fb.textContent="✅ Correct! "+it.a[0];
+      bump(n);
+    } else {
+      tries++; inp.classList.add("no"); node.classList.add("wrong");
+      fb.className="fb no";
+      fb.textContent = tries>=3 ? "❌ Not correct. The answer starts with \""+it.a[0].charAt(0).toUpperCase()+"\". Check your spelling too."
+                                : "❌ Not correct yet. Check your spelling and try again.";
+      sBad(); S.wrongs++;
+      setTimeout(function(){ node.classList.remove("wrong"); inp.classList.remove("no"); },520);
+    }
+  }
+  btn.onclick=go;
+  inp.onkeydown=function(e){ if(e.key==="Enter"){ e.preventDefault(); go(); } };
+}
+function mkMulti(node,it,i,n){
+  var h=qhead(i,esc(it.q))+'<div class="opts">';
+  it.opts.forEach(function(o,k){ h+='<button class="opt" data-k="'+k+'"><span class="lab">'+"abcde".charAt(k)+'</span><span>'+esc(o)+'</span></button>'; });
+  h+='</div><div class="btnrow"><button class="btn cyan" style="min-height:52px">✔️ Check my choices</button></div><div class="fb info hide"></div>';
+  node.innerHTML=h;
+  var fb=node.querySelector(".fb"), chk=node.querySelector(".btn"), sel={}, done=false;
+  Array.prototype.forEach.call(node.querySelectorAll(".opt"),function(btn){
+    btn.onclick=function(){
+      if(done) return;
+      var k=btn.getAttribute("data-k");
+      if(sel[k]){ delete sel[k]; btn.classList.remove("sel"); } else { sel[k]=1; btn.classList.add("sel"); }
+    };
+  });
+  chk.onclick=function(){
+    if(done) return;
+    var got=Object.keys(sel).map(Number).sort(function(a,b){return a-b;});
+    var want=it.a.slice().sort(function(a,b){return a-b;});
+    fb.classList.remove("hide");
+    if(got.length===want.length && got.every(function(v,x){ return v===want[x]; })){
+      done=true; node.classList.add("right"); chk.disabled=true;
+      Array.prototype.forEach.call(node.querySelectorAll(".opt"),function(x){
+        x.classList.add("locked"); x.classList.remove("sel");
+        if(want.indexOf(parseInt(x.getAttribute("data-k"),10))>-1) x.classList.add("ok");
+      });
+      fb.className="fb ok"; fb.textContent="✅ Correct! You found them all.";
+      bump(n);
+    } else {
+      node.classList.add("wrong"); fb.className="fb no";
+      fb.textContent="❌ Not right yet. You chose "+got.length+". You need "+want.length+". Try again.";
+      sBad(); S.wrongs++;
+      setTimeout(function(){ node.classList.remove("wrong"); },520);
+    }
+  };
+}
+function mkTapline(node,it,i,n,smsBlock){
+  var lines=(smsBlock&&smsBlock.sms&&smsBlock.sms.lines)||[];
+  var h=qhead(i,esc(it.q))+'<div class="phone" style="margin:6px auto"><div class="body">';
+  lines.forEach(function(l,k){ h+='<div class="bub tapable" data-k="'+k+'">'+esc(l)+'</div>'; });
+  h+='</div></div><div class="fb info hide"></div>';
+  node.innerHTML=h;
+  var fb=node.querySelector(".fb"), done=false;
+  Array.prototype.forEach.call(node.querySelectorAll(".bub"),function(bub){
+    bub.onclick=function(){
+      if(done) return;
+      var k=parseInt(bub.getAttribute("data-k"),10);
+      fb.classList.remove("hide");
+      if(k===it.a){
+        done=true; bub.classList.add("ok"); node.classList.add("right");
+        Array.prototype.forEach.call(node.querySelectorAll(".bub"),function(x){ x.classList.remove("tapable"); });
+        fb.className="fb ok"; fb.textContent="✅ Correct! That is the line.";
+        bump(n);
+      } else {
+        bub.classList.add("no"); node.classList.add("wrong");
+        fb.className="fb no"; fb.textContent="❌ Not that line. Read the question again and tap another line.";
+        sBad(); S.wrongs++;
+        setTimeout(function(){ bub.classList.remove("no"); node.classList.remove("wrong"); },520);
+      }
+    };
+  });
+}
+
+/* ================= 3. WORD FIX ================= */
+function buildWordFix(box,b,n){
+  box.innerHTML='<h3>🐛 Tap the wrong word, then choose the correct word</h3>';
+  b.items.forEach(function(it,i){
+    var node=document.createElement("div");
+    node.className="item";
+    box.appendChild(node);
+    var hh=qhead(i,"Find the ONE wrong word. 🔍")+'<div class="sent">';
+    it.words.forEach(function(w,k){ hh+='<span class="wd" data-k="'+k+'">'+esc(w)+'</span> '; });
+    hh+='</div><div class="fixzone"></div><div class="fb info hide"></div>';
+    node.innerHTML=hh;
+    var fb=node.querySelector(".fb"), fz=node.querySelector(".fixzone"), done=false;
+    Array.prototype.forEach.call(node.querySelectorAll(".wd"),function(w){
+      w.onclick=function(){
+        if(done) return;
+        var k=parseInt(w.getAttribute("data-k"),10);
+        fb.classList.remove("hide");
+        if(k!==it.bad){
+          w.classList.add("bad"); fb.className="fb no";
+          fb.textContent="❌ That word is correct. Look at the verb. Does it match the time word?";
+          sBad(); S.wrongs++;
+          setTimeout(function(){ w.classList.remove("bad"); },520);
+          return;
+        }
+        Array.prototype.forEach.call(node.querySelectorAll(".wd"),function(x){ x.classList.remove("picked"); });
+        w.classList.add("picked");
+        fb.className="fb info"; fb.textContent="👍 Yes, that word is wrong. Now choose the correct word.";
+        var fh='<div class="bank">';
+        it.fixes.forEach(function(f,fi){ fh+='<button class="chip tap" data-f="'+fi+'">'+esc(f)+'</button>'; });
+        fh+='</div>';
+        fz.innerHTML=fh;
+        Array.prototype.forEach.call(fz.querySelectorAll(".chip"),function(c){
+          c.onclick=function(){
+            if(done) return;
+            var fi=parseInt(c.getAttribute("data-f"),10);
+            if(fi===it.a){
+              done=true;
+              w.textContent=it.fixes[it.a];
+              w.classList.remove("picked"); w.classList.add("fixed");
+              node.classList.add("right"); fz.innerHTML="";
+              fb.className="fb ok"; fb.textContent="✅ Fixed! Now the sentence is correct.";
+              bump(n);
+            } else {
+              c.style.borderColor="var(--red)"; fb.className="fb no";
+              fb.textContent="❌ Not that word. Look at the time word in the sentence.";
+              sBad(); S.wrongs++;
+              setTimeout(function(){ c.style.borderColor=""; },520);
+            }
+          };
+        });
+      };
+    });
+  });
+}
+
+/* ================= 4. ORDER ================= */
+function buildOrder(box,b,n){
+  var slots=b.correct.length;
+  var h='<h3>🔢 Put it in the correct order</h3><p class="sub">'+esc(b.instruction)+'</p><div class="oslots">';
+  for(var i=0;i<slots;i++){
+    h+='<div class="oslot" data-s="'+i+'"><span class="obadge">'+(i+1)+'</span><span class="otxt">... tap a line below ...</span></div>';
+  }
+  h+='</div><h3 style="margin-top:14px">📄 The lines</h3><div class="olines">';
+  b.shown.forEach(function(ci){
+    h+='<button class="oline" data-ci="'+ci+'"><span>👆</span><span>'+esc(b.correct[ci])+'</span></button>';
+  });
+  h+='</div><div class="btnrow"><button class="btn cyan" data-act="check">✔️ Check the order</button>'+
+     '<button class="btn ghost" data-act="undo">↩️ Undo last</button>'+
+     '<button class="btn ghost" data-act="reset">🔄 Start again</button></div>'+
+     '<div class="fb info hide"></div>';
+  box.innerHTML=h;
+
+  var placed=[], done=false, fb=box.querySelector(".fb");
+  function paint(){
+    var ss=box.querySelectorAll(".oslot");
+    for(var i=0;i<ss.length;i++){
+      var t=ss[i].querySelector(".otxt");
+      ss[i].classList.remove("filled"); ss[i].classList.remove("ok"); ss[i].classList.remove("no");
+      if(placed[i]!==undefined){ t.textContent=b.correct[placed[i]]; ss[i].classList.add("filled"); }
+      else t.textContent="... tap a line below ...";
+    }
+    Array.prototype.forEach.call(box.querySelectorAll(".oline"),function(o){
+      var ci=parseInt(o.getAttribute("data-ci"),10);
+      if(placed.indexOf(ci)>-1) o.classList.add("used"); else o.classList.remove("used");
+    });
+  }
+  Array.prototype.forEach.call(box.querySelectorAll(".oline"),function(o){
+    o.onclick=function(){
+      if(done||placed.length>=slots) return;
+      placed.push(parseInt(o.getAttribute("data-ci"),10)); paint();
+      tone(520+placed.length*40,0.07,"triangle",0.09,0);
+    };
+  });
+  box.querySelector('[data-act="undo"]').onclick=function(){ if(done) return; placed.pop(); paint(); fb.classList.add("hide"); };
+  box.querySelector('[data-act="reset"]').onclick=function(){ if(done) return; placed=[]; paint(); fb.classList.add("hide"); };
+  box.querySelector('[data-act="check"]').onclick=function(){
+    if(done) return;
+    fb.classList.remove("hide");
+    if(placed.length<slots){ fb.className="fb info"; fb.textContent="⚠️ Put every line in a box first. You have "+placed.length+" of "+slots+"."; return; }
+    var right=0, ss=box.querySelectorAll(".oslot");
+    for(var i=0;i<slots;i++){
+      if(placed[i]===i){ right++; ss[i].classList.add("ok"); } else { ss[i].classList.add("no"); }
+    }
+    if(right===slots){
+      done=true; fb.className="fb ok"; fb.textContent="✅ Perfect order! Well done.";
+      box.querySelector('[data-act="check"]').disabled=true;
+      box.querySelector('[data-act="undo"]').disabled=true;
+      box.querySelector('[data-act="reset"]').disabled=true;
+      bump(n);
+    } else {
+      fb.className="fb no";
+      fb.textContent="❌ "+right+" of "+slots+" are in the right place. The green boxes ✅ are correct. Fix the red boxes ❌ and check again.";
+      sBad(); S.wrongs++;
+    }
+  };
+  paint();
+}
+
+/* ================= 5. SORT ================= */
+function buildSort(box,b,n){
+  var order=shuffle(b.cards.map(function(c,i){ return i; }));
+  var pos=0, lc=0, rc=0;
+  box.innerHTML='<h3>👔 Friend or business?</h3><p class="sub">Read the line. Then tap the correct button. 👇</p>'+
+    '<div id="sortArea"></div>'+
+    '<div class="tally"><span id="tal">🧢 Friend: 0 · 👔 Business: 0</span><span id="left"></span></div>'+
+    '<div class="fb info hide"></div>';
+  var area=box.querySelector("#sortArea"), fb=box.querySelector(".fb");
+  function draw(){
+    if(pos>=order.length){
+      area.innerHTML='<div class="hero"><div class="emojirow">✅</div><p style="color:var(--green);font-weight:800">All eight lines are sorted!</p></div>';
+      box.querySelector("#left").textContent="";
+      return;
+    }
+    var c=b.cards[order[pos]];
+    area.innerHTML='<div class="sortcard">💬 "'+esc(c.txt)+'"</div>'+
+      '<div class="sortbtns"><button class="sortbtn f" data-v="L">🧢<br>To a FRIEND</button>'+
+      '<button class="sortbtn b" data-v="R">👔<br>To a BUSINESS</button></div>';
+    box.querySelector("#left").textContent="📄 Line "+(pos+1)+" of "+order.length;
+    Array.prototype.forEach.call(area.querySelectorAll(".sortbtn"),function(btn){
+      btn.onclick=function(){
+        var v=btn.getAttribute("data-v");
+        fb.classList.remove("hide");
+        if(v===c.a){
+          if(v==="L") lc++; else rc++;
+          box.querySelector("#tal").textContent="🧢 Friend: "+lc+" · 👔 Business: "+rc;
+          fb.className="fb ok";
+          fb.textContent="✅ Correct! "+(c.a==="L"?"Friendly words: this one is for a friend."
+                                                  :"Polite full sentences: this one is for a business.");
+          pos++; bump(n); draw();
+        } else {
+          fb.className="fb no";
+          fb.textContent="❌ Not that one. Short friendly words go to a friend. Polite full sentences go to a business.";
+          sBad(); S.wrongs++;
+          btn.style.borderColor="var(--red)";
+          setTimeout(function(){ btn.style.borderColor=""; },520);
+        }
+      };
+    });
+  }
+  draw();
+}
+
+/* ================= 6. WRITE (teacher check) ================= */
+function buildWrite(box,b,n){
+  var uid=++UID;
+  box.innerHTML='<div class="note amber" style="font-size:1.02em">'+b.task+'</div>'+
+    '<div class="phone"><div class="bar"><div class="av" style="background:'+b.col+'">'+esc(b.av)+'</div>'+
+    '<div class="who">'+esc(b.to)+'<small>New message · your group writes it</small></div></div>'+
+    '<div class="body"><textarea class="ta" id="ta'+uid+'" placeholder="'+esc(b.placeholder)+'"></textarea></div>'+
+    '<div class="meta"><span class="counter" id="wc'+uid+'">0 words</span> · you need at least '+b.minWords+' words</div></div>'+
+    '<h3>✅ Check your writing</h3><p class="sub">Read your message again. Tap every box when you are sure.</p>'+
+    '<div class="checkl" id="cl'+uid+'"></div>'+
+    '<div class="teacherbox">'+
+      '<h3>🧑‍🏫 Teacher check</h3>'+
+      '<p id="tstat'+uid+'">Finish your message and tick every box. Then call your teacher. 🙋</p>'+
+      '<div class="inline"><input class="codein" id="tc'+uid+'" maxlength="6" inputmode="numeric" placeholder="0000" disabled autocomplete="off">'+
+      '<button class="btn pink" id="tb'+uid+'" disabled>🔓 Unlock</button></div>'+
+      '<div class="fb info hide" id="tfb'+uid+'"></div>'+
+    '</div>';
+
+  var ta=box.querySelector("#ta"+uid), wc=box.querySelector("#wc"+uid);
+  var cl=box.querySelector("#cl"+uid), stat=box.querySelector("#tstat"+uid);
+  var inp=box.querySelector("#tc"+uid), btn=box.querySelector("#tb"+uid), fb=box.querySelector("#tfb"+uid);
+  var ticks={}, done=false;
+
+  b.checklist.forEach(function(c,i){
+    var bt=document.createElement("button");
+    bt.className="cbox"; bt.setAttribute("aria-pressed","false");
+    bt.innerHTML='<span class="bx">✔</span><span>'+esc(c)+'</span>';
+    bt.onclick=function(){
+      if(done) return;
+      if(ticks[i]){ delete ticks[i]; bt.setAttribute("aria-pressed","false"); }
+      else { ticks[i]=1; bt.setAttribute("aria-pressed","true"); tone(700,0.06,"triangle",0.08,0); }
+      gate();
+    };
+    cl.appendChild(bt);
+  });
+
+  function words(){ var v=ta.value.trim(); return v?v.split(/\s+/).length:0; }
+  function gate(){
+    var w=words(), allTicked=Object.keys(ticks).length===b.checklist.length;
+    wc.textContent=w+" word"+(w===1?"":"s");
+    if(done) return;
+    var ready=(w>=b.minWords)&&allTicked;
+    inp.disabled=!ready; btn.disabled=!ready;
+    if(ready) stat.innerHTML='🙋 <b style="color:var(--green)">Your message is ready!</b> Show it to your teacher now. Your teacher will read it and type the secret code. 🧑‍🏫';
+    else if(w<b.minWords) stat.textContent="✍️ Keep writing. You need at least "+b.minWords+" words. You have "+w+".";
+    else stat.textContent="☑️ Now tick every box in the checklist above. "+Object.keys(ticks).length+" of "+b.checklist.length+" ticked.";
+  }
+  ta.oninput=gate;
+  gate();
+
+  function tryCode(){
+    if(done) return;
+    fb.classList.remove("hide");
+    if(norm(inp.value)===norm(b.code)){
+      done=true; inp.readOnly=true; btn.disabled=true; ta.readOnly=true;
+      fb.className="fb ok"; fb.textContent="✅ Code accepted. Thank you, teacher! 🧑‍🏫🎉";
+      bump(n);
+    } else {
+      fb.className="fb no"; fb.textContent="❌ That is not the code. Teacher, please check the teacher guide. 📄";
+      sBad(); S.wrongs++;
+      inp.value="";
+    }
+  }
+  btn.onclick=tryCode;
+  inp.onkeydown=function(e){ if(e.key==="Enter"){ e.preventDefault(); tryCode(); } };
+}
+</script>
+<script>
+"use strict";
+
+/* ================= FINAL DOOR ================= */
+function renderVault(){
+  var typed="";
+  var h='<div class="card accent vault" style="--acc:var(--lime)">'+
+    '<div class="emojirow">🚪🔤🔓</div>'+
+    '<h1 class="gradtext">THE DOOR OF ROOM B.1.33</h1>'+
+    '<p style="font-size:1.06em">All 12 locks are open! 🎉 Now put your 12 letters together and type the secret word.</p>'+
+    '<p class="sub">Read the letters from lock 1 to lock 12. 👇</p>'+
+    '<div class="lettersrow">';
+  ROOMS.forEach(function(r){ h+='<div class="lbox got">'+r.letter+'</div>'; });
+  h+='</div>'+
+    '<div class="codedisplay" id="cd">_ _ _ _ _ _ _ _ _ _ _ _</div>'+
+    '<div class="keys" id="keys"></div>'+
+    '<div class="btnrow" style="justify-content:center;margin-top:14px">'+
+      '<button class="btn" id="openBtn" style="font-size:1.15em;padding:16px 32px">🔓 OPEN THE DOOR</button>'+
+      '<button class="btn ghost" id="clr">⌫ Clear</button>'+
+      '<button class="btn ghost" id="bk">🗺️ Back to the doors</button>'+
+    '</div>'+
+    '<div class="fb info hide" id="vfb"></div>'+
+  '</div>';
+  screenEl.innerHTML=h;
+  window.scrollTo(0,0);
+
+  var letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+  var kh="";
+  letters.forEach(function(L){ kh+='<button class="key" data-l="'+L+'">'+L+'</button>'; });
+  kh+='<button class="key wide" data-l="DEL">⌫ Back</button>';
+  el("keys").innerHTML=kh;
+
+  var cd=el("cd"), fb=el("vfb");
+  function paint(){
+    var s="";
+    for(var i=0;i<FINAL_CODE.length;i++){ s+= (i<typed.length? typed.charAt(i) : "_")+" "; }
+    cd.textContent=s.trim();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-l]"),function(k){
+    k.onclick=function(){
+      var L=k.getAttribute("data-l");
+      if(L==="DEL"){ typed=typed.slice(0,-1); }
+      else if(typed.length<FINAL_CODE.length){ typed+=L; tone(600+typed.length*22,0.06,"square",0.07,0); }
+      paint();
+    };
+  });
+  el("clr").onclick=function(){ typed=""; paint(); fb.classList.add("hide"); };
+  el("bk").onclick=renderMap;
+  el("openBtn").onclick=function(){
+    fb.classList.remove("hide");
+    if(typed.toUpperCase()===FINAL_CODE){
+      S.escaped=true; sEscape(); fireConfetti(); renderEscaped();
+    } else {
+      fb.className="fb no";
+      fb.textContent="❌ The door did not open. Check your 12 letters again, from lock 1 to lock 12.";
+      sBad(); S.wrongs++;
+      cd.style.borderColor="var(--red)";
+      setTimeout(function(){ cd.style.borderColor=""; },600);
+    }
+  };
+  paint();
+}
+
+/* ================= ESCAPED ================= */
+function renderEscaped(){
+  var t=elapsedText();
+  screenEl.innerHTML=
+  '<div class="card hero accent" style="--acc:var(--green)">'+
+    '<div class="emojirow">🎉🎊🥳🔓🚪🏃‍♀️🏃</div>'+
+    '<div class="big gradtext">YOU ESCAPED!</div>'+
+    '<h2 style="color:var(--amber)">Room B.1.33 is open! 🚪✨</h2>'+
+    '<p style="font-size:1.15em">Well done, <b style="color:var(--lime)">'+esc(S.team)+'</b>! 👏👏👏</p>'+
+    phoneHTML({from:"The Lock Keeper 🔐", sub:"Text message · just now", av:"🔐", col:"var(--green)", lines:[
+      "You did it! 🎉",
+      "You read messages and found the details.",
+      "You used the past, the present and the future.",
+      "You wrote a polite message to a business.",
+      "You wrote a friendly message to a friend.",
+      "You said no to two scam messages. 🛑",
+      "The door is open. You can go. 🚪",
+      "See you next lesson! 👋"
+    ]},false)+
+    '<div class="statgrid">'+
+      '<div class="stat"><b>12</b><span>🔓 locks opened</span></div>'+
+      '<div class="stat"><b>'+t+'</b><span>⏱️ your time</span></div>'+
+      '<div class="stat"><b>'+S.hints+'</b><span>💡 hints used</span></div>'+
+    '</div>'+
+    '<div class="note green"><b>🎓 Today your group practised:</b><br>'+
+      '▸ ten everyday words: booking, cancel, delivery, collect, urgent, available, reply, receipt, delay, arrive<br>'+
+      '▸ the past, the present, verb + ing, will and going to<br>'+
+      '▸ reading a business message and finding the details<br>'+
+      '▸ friendly words for a friend and polite words for a business<br>'+
+      '▸ writing a message that says sorry, gives a reason and asks a polite question<br>'+
+      '▸ spotting a scam message and keeping your details safe 🛑</div>'+
+    '<div class="note cyan"><b>🗣️ Now talk in your group:</b><br>'+
+      '1. Which lock was the hardest? Why?<br>'+
+      '2. Which new word will you use this week?<br>'+
+      '3. Write one thing you will do next time you get a message in English.</div>'+
+    '<div class="btnrow" style="justify-content:center">'+
+      '<button class="btn amber" id="again">🔄 Play again</button>'+
+      '<button class="btn ghost" id="party">🎊 More confetti!</button>'+
+    '</div>'+
+  '</div>';
+  window.scrollTo(0,0);
+  el("party").onclick=function(){ fireConfetti(); sEscape(); };
+  el("again").onclick=function(){
+    S={ team:S.team, started:Date.now(), timerOn:S.timerOn, sound:S.sound,
+        unlocked:1, solved:{}, hints:0, wrongs:0, rs:{}, escaped:false };
+    renderMap();
+  };
+}
+
+/* ================= BOOT ================= */
+el("mapBtn").onclick=function(){ if(S.started) renderMap(); };
+el("bigBtn").onclick=function(){
+  var on=document.documentElement.classList.toggle("big");
+  this.setAttribute("aria-pressed",on?"true":"false");
+};
+el("sndBtn").onclick=function(){
+  S.sound=!S.sound;
+  this.setAttribute("aria-pressed",S.sound?"true":"false");
+  this.textContent=S.sound?"🔊 Sound":"🔇 Sound off";
+  if(S.sound) tone(760,0.1,"triangle",0.12,0);
+};
+renderStart();
+</script>
+</body>
+</html>
